@@ -1,6 +1,8 @@
+const API_BASE = "https://wbs-production-b63b.up.railway.app";
+
 export async function apiFetch(path, options = {}) {
   const token = localStorage.getItem("ra_token");
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
